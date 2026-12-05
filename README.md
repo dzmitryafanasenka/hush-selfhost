@@ -136,6 +136,12 @@ schema output (structured outputs). Weaker models get the format wrong more
 often. The call then shows "Didn't work" with the reason, and you can run
 the digest again.
 
+After saving, press **Check** under the digest setup: it digests a short
+made-up call the chosen way and says "Works" with the time and the model,
+or what is wrong (not signed in, the key is not accepted, the model does not
+keep the format). Transcription has to be on for it: the check runs through
+it. Nothing of your calls is sent by the check.
+
 **Your own instructions** are in Settings → "Call digests" → "My digest
 instructions". For example: the language of the digest, what to focus on,
 which sections matter most. They cannot change the digest's format or its
@@ -187,6 +193,11 @@ after that. It is not in the backups.
 
 ## If something is wrong
 
+- Settings → "Readiness" (the first section): one line per part — the hub,
+  transcription and digests on this computer, which computers the hub sees,
+  the calendar — each with what to do. "Support report" saves a zip with
+  that list and this computer's logs (tokens, keys, emails and the hub
+  address removed, no call text); nothing is sent, send the file yourself.
 - `docker compose logs -f hub`: the hub's log.
 - The transcription log: its path is shown in Hush → Settings → "Call
   transcription".
