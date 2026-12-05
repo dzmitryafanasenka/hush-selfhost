@@ -234,3 +234,11 @@ after that. It is not in the backups.
 - "Transcribed, nobody to digest it" on a call: no computer with digests
   set up is online, or the digest is not ready there. Check the digest
   setup and the status under it.
+
+## Terms
+
+Hush is free for personal use. It is shared with a few people as a favour,
+not sold as a product: no warranty, no promise of support. The author may
+stop publishing new versions or end this access at any time. Your data
+always stays on your server and is yours: the backups (section 7) are plain
+SQLite files you can keep and read without Hush.
