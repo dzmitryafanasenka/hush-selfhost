@@ -1,0 +1,57 @@
+# Hush hub: your own server for Hush (tasks, calls, people, dictionary).
+# Start: ./setup.sh once, then `docker compose up -d`. See README.md.
+name: hush
+
+services:
+  # One-shot: folders Docker creates belong to root, the hub runs as uid 10001.
+  init:
+    image: ${HUB_IMAGE:-ghcr.io/dzmitryafanasenka/hush-hub}:${HUB_VERSION:-latest}
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mkdir -p /data /backup/pre-migrate /audio &&
+        find /data /backup /audio \( ! -user 10001 -o ! -group 10001 \)
+        -exec chown -h 10001:10001 {} +
+    volumes:
+      - ./data:/data
+      - ./backup:/backup
+      - ./audio:/audio
+    restart: "no"
+
+  hub:
+    image: ${HUB_IMAGE:-ghcr.io/dzmitryafanasenka/hush-hub}:${HUB_VERSION:-latest}
+    container_name: hush-hub
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    user: "10001:10001"
+    environment:
+      HUB_BIND: 0.0.0.0:8080
+      HUB_DATABASE_PATH: /data/hub.db
+      HUB_SNAPSHOT_DIR: /backup/pre-migrate
+      HUB_AUDIO_DIR: /audio
+      HUB_BACKUP_DIR: /backup
+      HUB_BACKUP_TIME: ${HUB_BACKUP_TIME:-03:30}
+      HUB_BACKUP_KEEP: ${HUB_BACKUP_KEEP:-14}
+      HUB_TOKEN_DESKTOP: ${HUB_TOKEN_DESKTOP:?run ./setup.sh first}
+      HUB_TOKEN_WORKER: ${HUB_TOKEN_WORKER:?run ./setup.sh first}
+      HUB_TOKEN_MCP: ${HUB_TOKEN_MCP:?run ./setup.sh first}
+      HUB_MIN_CLIENT_VERSION: ${HUB_MIN_CLIENT_VERSION:-0.1.0}
+      HUB_MIN_WORKER_VERSION: ${HUB_MIN_WORKER_VERSION:-0.1.0}
+      # New versions of the Hush app come from here; the app gets them from this hub.
+      HUB_UPDATES_FROM: ${HUB_UPDATES_FROM:-https://github.com/dzmitryafanasenka/hush-selfhost/releases/latest/download/manifest.json}
+      RUST_LOG: ${RUST_LOG:-info}
+    ports:
+      # 127.0.0.1:8080:8080 keeps it to this machine (behind Caddy, see README).
+      - "${HUB_PORT:-8080}:8080"
+    volumes:
+      - ./data:/data
+      - ./backup:/backup
+      - ./audio:/audio
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
