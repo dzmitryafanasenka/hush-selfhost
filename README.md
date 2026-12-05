@@ -147,6 +147,20 @@ instructions". For example: the language of the digest, what to focus on,
 which sections matter most. They cannot change the digest's format or its
 safety rules.
 
+**A follow-up after the call**: the "Follow-up" button above the digest (and
+"Copy follow-up" in the call's menu). It copies a short message: what was
+decided, who does what, the open questions and the materials, ready to paste
+into a chat or an email. It is built from the digest with no model, so it is
+instant and works even when the digesting computer is off.
+
+**Meeting prep**: the "Prep" block in a calendar event's detail, and, from 15
+minutes before a meeting with a call link or people, a line at the top of
+"Today". It shows the last call of the same series (what was decided, who does
+what, the open tasks) and, for each person you know: what you wait on them
+for, what you owe them, what they promised or asked for on calls. People are
+recognised by the name or e-mail the calendar gives, as they are in "People".
+No model either.
+
 ## 5. Update the hub
 
 ```sh
