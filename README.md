@@ -86,8 +86,9 @@ install it.
 
 ## 3. Call transcription
 
-Calls are transcribed on one of your computers: a Mac with Apple Silicon or
-a PC with an NVIDIA GPU. Your other computers only record.
+Calls are transcribed on your computers: a Mac with Apple Silicon or a PC
+with an NVIDIA GPU. Turn transcription on for one of them or for several;
+your other computers only record.
 
 1. Install **uv** (Hush installs transcription with it):
    - Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -103,6 +104,13 @@ a PC with an NVIDIA GPU. Your other computers only record.
 
 The first install downloads several gigabytes; the models download on the
 first start. The status is shown in the same place in Settings.
+
+**Several computers.** When transcription is on for two or more, Settings →
+"Worker" shows "Transcribes first". Pick the computer that does it best
+(usually a PC with a GPU): a new call waits for it while it is online.
+Others take the call when it is offline or the call has waited over 10
+minutes. "Whichever is free": the first free computer takes the call. By
+default a Windows PC goes first.
 
 ## 4. Call digests
 
