@@ -161,6 +161,12 @@ for, what you owe them, what they promised or asked for on calls. People are
 recognised by the name or e-mail the calendar gives, as they are in "People".
 No model either.
 
+**Week in review**: the entry under "Week" on the left. What you closed this
+week, what is overdue, who you wait on and what you owe, promises from the
+week's calls with no task, calls whose digest is not confirmed, and what is due
+next week. "‹ Previous" goes back. The same is in Claude Code over MCP
+(`week_review`): "what does my week look like?".
+
 ## 5. Update the hub
 
 ```sh
