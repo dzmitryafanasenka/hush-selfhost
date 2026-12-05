@@ -1,43 +1,50 @@
-# Hush: свой сервер
+# Hush: your own server
 
-Hush — задачи, записи звонков с расшифровкой и разбором, люди и словарь.
-Данные живут на вашем сервере («хабе»): приложение на Mac или Windows
-подключается к нему. Сервер — один Docker-контейнер с SQLite внутри.
+[Русская версия](README.ru.md)
 
-Что понадобится:
+Hush keeps your tasks, call recordings with transcripts and digests, people
+and a dictionary. The data lives on your own server (the "hub"). The Mac or
+Windows app connects to it. The hub is one Docker container with SQLite
+inside.
 
-- машина с Docker (NAS, мини-ПК, VPS; amd64 или arm64), 1 ГБ памяти хватит;
-- для расшифровки звонков — Mac на Apple Silicon или ПК с видеокартой NVIDIA
-  (там запускается распознавание, сервер его не делает);
-- для разбора звонков — что-то одно из: Claude Code (подписка Claude),
-  Codex CLI (подписка ChatGPT) или ключ API (OpenAI, Gemini, OpenRouter,
-  Perplexity, своя модель в Ollama).
+You will need:
 
-## 1. Запустить сервер
+- a machine with Docker (a NAS, a mini PC or a VPS; amd64 or arm64). 1 GB of
+  memory is enough;
+- to transcribe calls: a Mac with Apple Silicon or a PC with an NVIDIA GPU.
+  Transcription runs there, not on the hub;
+- to digest calls, one of: Claude Code (a Claude subscription), Codex CLI (a
+  ChatGPT subscription) or an API key (OpenAI, Gemini, OpenRouter,
+  Perplexity, or your own model in Ollama).
 
-Скопируйте папку с `docker-compose.yml`, `.env.example` и `setup.sh` на
-сервер, затем в ней:
+The app's interface is in Russian or English (Settings). Below, settings
+are named as in the English interface.
+
+## 1. Start the hub
+
+Copy `docker-compose.yml`, `.env.example` and `setup.sh` into a folder on
+the server, then run in that folder:
 
 ```sh
-./setup.sh              # один раз: создаёт .env с тремя токенами и печатает их
+./setup.sh              # once: writes .env with three tokens and prints them
 docker compose up -d
 curl http://localhost:8080/healthz    # → {"status":"ok","version":"…"}
 ```
 
-Токены лежат в `.env` и открывают все ваши данные: не публикуйте его.
+The tokens are in `.env` and open all your data: keep the file private.
 
-| Токен | Куда вставить |
+| Token | Where it goes |
 |---|---|
-| `HUB_TOKEN_DESKTOP` | Hush → «Подключение» |
-| `HUB_TOKEN_WORKER` | Hush → Настройки → «Распознавание звонков» (на компьютере, который распознаёт) |
-| `HUB_TOKEN_MCP` | Claude Code и другие MCP-клиенты (раздел 6) |
+| `HUB_TOKEN_DESKTOP` | Hush → "Connection" |
+| `HUB_TOKEN_WORKER` | Hush → Settings → "Call transcription" (on the computer that transcribes) |
+| `HUB_TOKEN_MCP` | Claude Code and other MCP clients (section 6) |
 
-### Доступ снаружи (HTTPS)
+### Access from outside (HTTPS)
 
-Дома в одной сети хватит `http://<адрес сервера>:8080`. Если сервер в
-интернете, не открывайте порт 8080 наружу: поставьте перед ним HTTPS.
-Проще всего — Caddy на той же машине. В `.env` укажите
-`HUB_PORT=127.0.0.1:8080`, а в `Caddyfile`:
+On a home network, `http://<server address>:8080` is enough. If the server
+is on the internet, do not expose port 8080: put HTTPS in front of it. The
+simplest way is Caddy on the same machine. Set `HUB_PORT=127.0.0.1:8080`
+in `.env`, and in the `Caddyfile`:
 
 ```
 hush.example.com {
@@ -48,128 +55,131 @@ hush.example.com {
 }
 ```
 
-Caddy сам получит сертификат. Записи звонков загружаются целиком, поэтому
-лимит размера запроса должен быть большим. Другой вариант — Tailscale:
-сервер виден только вашим устройствам, HTTPS не нужен.
+Caddy gets the certificate by itself. Call recordings are uploaded whole,
+so the request size limit must be large. Another option is Tailscale: the
+server is visible only to your own devices, and no HTTPS is needed.
 
-## 2. Установить приложение
+## 2. Install the app
 
-Сборки — на странице релизов (Releases) этого репозитория:
+The builds are on this repository's Releases page:
 
-- **Mac (Apple Silicon):** `Hush_<версия>_aarch64.zip`. Распакуйте,
-  перенесите Hush в «Программы». Приложение не нотаризовано Apple, поэтому
-  при первом запуске macOS его не откроет. Откройте его так: правый клик по
-  Hush → «Открыть» → «Открыть». Если и так не открывается, выполните в
-  Терминале:
+- **Mac (Apple Silicon):** `Hush_<version>_aarch64.zip`. Unzip it and move
+  Hush to Applications. The app is not notarized by Apple, so macOS will
+  refuse to open it the first time. To open it, right-click Hush → Open →
+  Open. If that does not work either, run in Terminal:
 
   ```sh
   xattr -dr com.apple.quarantine /Applications/Hush.app
   ```
 
-- **Windows:** `Hush_<версия>_x64-setup.exe`. Если SmartScreen
-  предупредит, нажмите «Подробнее» → «Выполнить в любом случае».
+- **Windows:** `Hush_<version>_x64-setup.exe`. If SmartScreen warns you,
+  click "More info" → "Run anyway".
 
-При первом запуске Hush спросит адрес сервера (`http://…:8080` или ваш
-`https://…`) и токен `HUB_TOKEN_DESKTOP`. Затем — короткая настройка:
-ваши контексты (например, «Работа» и «Личное»), часовой пояс и как вас
-называют в звонках. Всё это потом меняется в настройках.
+On the first start Hush asks for the hub address (`http://…:8080` or your
+`https://…`) and the `HUB_TOKEN_DESKTOP` token. A short setup follows: your
+contexts (for example "Work" and "Personal"), your time zone and what people
+call you in calls. You can change all of this later in Settings.
 
-Обновления приложения приходят сами. Ваш сервер раз в 6 часов забирает
-новую версию со страницы релизов, приложение берёт её у сервера и
-предлагает установить.
+App updates arrive by themselves. Every 6 hours your hub fetches the new
+version from the Releases page; the app gets it from the hub and offers to
+install it.
 
-## 3. Распознавание звонков
+## 3. Call transcription
 
-Звонки распознаются на одном из ваших компьютеров: Mac на Apple Silicon
-или ПК с NVIDIA. Остальные компьютеры только записывают.
+Calls are transcribed on one of your computers: a Mac with Apple Silicon or
+a PC with an NVIDIA GPU. Your other computers only record.
 
-1. Установите **uv** (Hush ставит распознавание через него):
+1. Install **uv** (Hush installs transcription with it):
    - Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - Windows: `winget install --id astral-sh.uv -e`
-2. Модель, которая различает говорящих, выдаётся по лицензии:
-   - войдите на <https://huggingface.co>;
-   - откройте <https://huggingface.co/pyannote/speaker-diarization-community-1>
-     и примите условия;
-   - создайте токен с ролью **Read** на <https://huggingface.co/settings/tokens>.
-3. В Hush → Настройки → «Распознавание звонков» включите переключатель,
-   вставьте `HUB_TOKEN_WORKER` и токен Hugging Face.
+2. The model that tells the speakers apart comes under a licence:
+   - sign in at <https://huggingface.co>;
+   - open <https://huggingface.co/pyannote/speaker-diarization-community-1>
+     and accept the conditions;
+   - create a token with the **Read** role at
+     <https://huggingface.co/settings/tokens>.
+3. In Hush → Settings → "Call transcription", turn the switch on and paste
+   `HUB_TOKEN_WORKER` and the Hugging Face token.
 
-Первая установка скачивает несколько гигабайт, модели загружаются при
-первом запуске. Статус показан там же, в настройках.
+The first install downloads several gigabytes; the models download on the
+first start. The status is shown in the same place in Settings.
 
-## 4. Разбор звонков
+## 4. Call digests
 
-Разбор — краткое содержание звонка, задачи и обещания, имена и термины.
-Делает его языковая модель на компьютере, где включено распознавание.
-Настройте в Hush → Настройки → «Распознавание звонков» → «Разбор на этом
-компьютере»:
+A digest is a summary of the call, with tasks and promises, names and
+terms. A language model writes it, on the computer where transcription is
+on. Set it up in Hush → Settings → "Call transcription" → "Digests on this
+computer":
 
-| Вариант | Что нужно |
+| Option | What it needs |
 |---|---|
-| **Claude Code** | `claude` установлен и вход выполнен. Почту указывать необязательно: если указана, разбор идёт только под этим аккаунтом. |
-| **Codex CLI (ChatGPT)** | `npm install -g @openai/codex`, затем `codex login`. Модель необязательна. |
-| **API (OpenAI-совместимый)** | Выберите сервис (OpenAI, Google Gemini, OpenRouter, Perplexity, Ollama) или впишите свой адрес, укажите модель и ключ. |
+| **Claude Code** | `claude` installed and signed in. The email is optional: when it is set, only that account digests. |
+| **Codex CLI (ChatGPT)** | `npm install -g @openai/codex`, then `codex login`. The model is optional. |
+| **API (OpenAI-compatible)** | Pick a service (OpenAI, Google Gemini, OpenRouter, Perplexity, Ollama) or enter your own address, then set the model and the key. |
 
-Модель получает инструкции и расшифровку и больше ничего: ни файлов, ни
-интернета, ни инструментов. Расшифровка передаётся как данные, не как
-команды.
+The model gets the instructions and the transcript, nothing else: no files,
+no internet, no tools. The transcript is passed as data, not as
+instructions.
 
-Разбор длинный и подробный, поэтому лучше брать сильную модель со строгим
-JSON по схеме (structured outputs). Слабые модели чаще ошибаются в
-формате: тогда в звонке будет «Не получилось» с причиной, и разбор можно
-запустить ещё раз.
+A digest is long and detailed, so use a strong model with strict JSON
+schema output (structured outputs). Weaker models get the format wrong more
+often. The call then shows "Didn't work" with the reason, and you can run
+the digest again.
 
-**Свои указания для разбора** — Настройки → «Звонки» → «Указания для
-разбора». Например, на каком языке писать, на чём сосредоточиться и
-какие разделы важнее. Формат разбора и правила безопасности не меняются.
+**Your own instructions** are in Settings → "Calls" → "My digest
+instructions". For example: the language of the digest, what to focus on,
+which sections matter most. They cannot change the digest's format or its
+safety rules.
 
-## 5. Обновить сервер
+## 5. Update the hub
 
 ```sh
 docker compose pull && docker compose up -d
 ```
 
-Перед изменением базы сервер сам делает её снимок в `backup/pre-migrate`.
+Before it changes the database, the hub takes a snapshot of it in
+`backup/pre-migrate`.
 
-## 6. Claude Code и другие MCP-клиенты
+## 6. Claude Code and other MCP clients
 
-Задачи, звонки, людей и словарь можно читать и менять из Claude Code:
+You can read and change your tasks, calls, people and dictionary from
+Claude Code:
 
 ```sh
-read -rs HUB_TOKEN_MCP   # вставьте токен и нажмите Enter
+read -rs HUB_TOKEN_MCP   # paste the token, press Enter
 claude mcp add --scope user --transport http hush https://hush.example.com/mcp \
   --header "Authorization: Bearer $HUB_TOKEN_MCP"
 unset HUB_TOKEN_MCP
 ```
 
-Если в Claude Code ошибка `EHOSTUNREACH` к серверу в локальной сети, а
-`curl` доходит: на Mac разрешите вашему терминалу доступ в «Системные
-настройки → Конфиденциальность и безопасность → Локальная сеть».
+If Claude Code gets `EHOSTUNREACH` for a hub on your local network while
+`curl` reaches it: on a Mac, allow your terminal in System Settings →
+Privacy & Security → Local Network.
 
-## 7. Резервные копии
+## 7. Backups
 
-Каждый день в `HUB_BACKUP_TIME` (по часовому поясу из Hush) сервер
-кладёт копию базы в `backup/`. Хранятся последние `HUB_BACKUP_KEEP` копий.
-Копируйте папку `backup/` куда-нибудь ещё: копия на том же диске не спасёт
-от его поломки.
+Every day at `HUB_BACKUP_TIME` (in the time zone set in Hush) the hub puts
+a copy of the database in `backup/`, keeping the last `HUB_BACKUP_KEEP`
+copies. Copy the `backup/` folder somewhere else as well: a copy on the same
+disk will not survive that disk failing.
 
-Восстановить копию:
+To restore a copy:
 
 ```sh
 docker compose down
-cp backup/hub-<время>.db data/hub.db
+cp backup/hub-<time>.db data/hub.db
 rm -f data/hub.db-wal data/hub.db-shm
 docker compose up -d
 ```
 
-Аудио звонков (`audio/`) хранится, пока звонок не разобран, и ещё 7 дней
-после: его в копиях нет.
+Call audio (`audio/`) is kept until the call is digested and for 7 days
+after that. It is not in the backups.
 
-## Если что-то не так
+## If something is wrong
 
-- `docker compose logs -f hub` — журнал сервера.
-- Журнал распознавания — путь показан в Hush → Настройки → «Распознавание
-  звонков».
-- «Распознан, разбирать некому» в звонке: ни один компьютер с настроенным
-  разбором не в сети или разбор там не готов. Проверьте настройку разбора
-  и статус под ней.
+- `docker compose logs -f hub`: the hub's log.
+- The transcription log: its path is shown in Hush → Settings → "Call
+  transcription".
+- "Transcribed, nobody to digest it" on a call: no computer with digests
+  set up is online, or the digest is not ready there. Check the digest
+  setup and the status under it.
