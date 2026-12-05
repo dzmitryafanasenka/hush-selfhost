@@ -108,25 +108,27 @@ first start. The status is shown in the same place in Settings.
 
 A digest is a summary of the call, with tasks and promises, names and
 terms. A language model writes it, on the computer where transcription is
-on. Set it up in Hush → Settings → "Call transcription" → "Digests on this
+on. Set it up in Hush → Settings → "Call digests" → "Digests on this
 computer":
 
 | Option | What it needs |
 |---|---|
 | **Claude Code** | `claude` installed and signed in. The email is optional: when it is set, only that account digests. |
 | **Codex CLI (ChatGPT)** | `npm install -g @openai/codex`, then `codex login`. The model is optional. |
-| **API (OpenAI-compatible)** | Pick a service (OpenAI, Google Gemini, OpenRouter, Perplexity, Ollama) or enter your own address, then set the model and the key. |
+| **Cloud API** | Pick a service (OpenAI, Google Gemini, OpenRouter, Perplexity) or enter another OpenAI-compatible address, then set the model and the key. |
+| **Local model (Ollama, LM Studio)** | A model server on this computer or in your local network, no key. Pick Ollama or LM Studio or enter its address (`http://…/v1`), then the model, e.g. `qwen3:32b`. |
 
 The model gets the instructions and the transcript, nothing else: no files,
 no internet, no tools. The transcript is passed as data, not as
 instructions.
 
-A digest is long and detailed, so use a strong model with strict JSON
+A digest is long and detailed, so use a strong model (for a local one,
+something like Qwen 3 32B or Llama 3.3 70B with a long context window) with strict JSON
 schema output (structured outputs). Weaker models get the format wrong more
 often. The call then shows "Didn't work" with the reason, and you can run
 the digest again.
 
-**Your own instructions** are in Settings → "Calls" → "My digest
+**Your own instructions** are in Settings → "Call digests" → "My digest
 instructions". For example: the language of the digest, what to focus on,
 which sections matter most. They cannot change the digest's format or its
 safety rules.
