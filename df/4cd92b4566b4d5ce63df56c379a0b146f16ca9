@@ -1,0 +1,21 @@
+README.md
+  s_bc1f38f74bc957::t_a19aa50f92f48f 89-91,108-114
+README.ru.md
+  s_bc1f38f74bc957::t_2b70495b5502c8 85-87,103-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.18",
+  "base_commit_sha": "df4cd92b4566b4d5ce63df56c379a0b146f16ca9",
+  "prompts": {},
+  "sessions": {
+    "s_bc1f38f74bc957": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b42e12e-f18e-4832-ba0d-a908949b2e56",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dzmitry Afanasenka <38220597+dzmitryafanasenka@users.noreply.github.com>"
+    }
+  }
+}
