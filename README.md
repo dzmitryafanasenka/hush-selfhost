@@ -167,6 +167,16 @@ week's calls with no task, calls whose digest is not confirmed, and what is due
 next week. "‹ Previous" goes back. The same is in Claude Code over MCP
 (`week_review`): "what does my week look like?".
 
+**Questions about calls**: the "Questions" entry on the left, under "Calls".
+Ask in your own words ("what did we decide on the database migration?") and,
+if you like, pick a place and a period. The hub finds calls by the words of
+the question (in any of their forms), and the computer that makes digests
+answers, with the same provider and the same isolation. The answer links to
+the calls it relies on: a click opens the call at that moment. A call that
+said it in other words may be missed. When no computer makes digests now, the
+question waits and is answered when one comes online. Questions need a hub of
+the same version as the app.
+
 ## 5. Update the hub
 
 ```sh
