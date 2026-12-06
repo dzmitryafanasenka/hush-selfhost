@@ -107,10 +107,15 @@ first start. The status is shown in the same place in Settings.
 
 **Several computers.** When transcription is on for two or more, Settings →
 "Worker" shows "Transcribes first". Pick the computer that does it best
-(usually a PC with a GPU): a new call waits for it while it is online.
-Others take the call when it is offline or the call has waited over 10
-minutes. "Whichever is free": the first free computer takes the call. By
-default a Windows PC goes first.
+(usually a PC with a GPU): a new call waits for it while it is online,
+even when it is busy. Others take the call only when it is offline.
+"Whichever is free": the first free computer takes the call. By default a
+Windows PC goes first.
+
+**Game mode (a PC with NVIDIA).** While the graphics card is busy with a
+game, the PC does not start transcribing: the call waits and is
+transcribed a few minutes after the game. Turn it off in Settings →
+"Worker" → "Wait while the graphics card is busy".
 
 ## 4. Call digests
 
