@@ -1,0 +1,92 @@
+name: Bug / Ошибка
+description: Something in Hush does not work as it should. / Что-то в Hush работает не так.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. You can write in English or Russian. / Спасибо! Можно писать по-русски или по-английски.
+
+        **Privacy / Приватность.** This repository is public. Do not paste call transcripts, digests, task texts, names of clients, tokens, keys or the hub address. / Репозиторий публичный. Не вставляйте расшифровки, разборы, тексты задач, имена клиентов, токены, ключи и адрес хаба.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where / Где
+      multiple: true
+      options:
+        - Recording a call / Запись звонка
+        - Transcription / Распознавание
+        - Call digest / Разбор звонка
+        - Tasks, Today, Week / Задачи, «Сегодня», «Неделя»
+        - People, Dictionary / «Люди», «Словарь»
+        - Calendar / Календарь
+        - Search / Поиск
+        - MCP, Claude Code
+        - Obsidian export / Экспорт в Obsidian
+        - Updates / Обновления
+        - Hub (server) / Хаб (сервер)
+        - Other / Другое
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Что случилось
+      description: What you saw, with the exact text of an error if there was one. / Что вы увидели, с точным текстом ошибки, если была.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected / Что ожидали
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it / Как повторить
+      placeholder: |
+        1. …
+        2. …
+        3. …
+  - type: input
+    id: app-version
+    attributes:
+      label: App version / Версия приложения
+      description: Settings → "Updates" / Настройки → «Обновления»
+      placeholder: "0.9.17"
+    validations:
+      required: true
+  - type: input
+    id: hub-version
+    attributes:
+      label: Hub version / Версия хаба
+      description: Settings → "Readiness" → Hub / Настройки → «Готовность» → «Хаб»
+      placeholder: "0.9.17"
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer / Компьютер
+      multiple: true
+      options:
+        - Mac (Apple Silicon)
+        - Mac (Intel)
+        - Windows with NVIDIA / Windows с NVIDIA
+        - Windows without NVIDIA / Windows без NVIDIA
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Support report / Отчёт для поддержки
+      description: |
+        Settings → "Readiness" → "Support report" saves a zip with the state and this computer's logs (tokens, keys, emails and the hub address removed, no call text). Drag the file here. For a hub problem, add the end of `docker compose logs hub`.
+        Настройки → «Готовность» → «Отчёт для поддержки» сохраняет zip с состоянием и логами этого компьютера (токены, ключи, почты и адрес хаба вычищены, текстов звонков нет). Перетащите файл сюда. Если проблема с хабом, добавьте конец `docker compose logs hub`.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Приватность
+      options:
+        - label: There is no call text, client names, tokens or keys in this issue. / В этом issue нет текстов звонков, имён клиентов, токенов и ключей.
+          required: true
