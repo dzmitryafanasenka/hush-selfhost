@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup guide (English)
+    url: https://github.com/dzmitryafanasenka/hush-selfhost/blob/main/README.md
+    about: How to start the hub, install the app and set up transcription and digests.
+  - name: Инструкция по установке (русский)
+    url: https://github.com/dzmitryafanasenka/hush-selfhost/blob/main/README.ru.md
+    about: Как запустить хаб, поставить приложение и настроить распознавание и разбор.
