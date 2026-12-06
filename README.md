@@ -20,6 +20,120 @@ You will need:
 The app's interface is in Russian or English (Settings). Below, settings
 are named as in the English interface.
 
+## What Hush does
+
+### Tasks
+
+- **The island:** a quick input window on a global hotkey, over any app,
+  on any monitor. It reads the whole line:
+  - due date: "tomorrow", "fri", "in 3 days";
+  - project: `#project`;
+  - who you are waiting on: `@Anna`;
+  - who the task is for: "for @Oleg";
+  - repeat: "every Friday", "weekdays", "monthly".
+
+  Before you save, it shows what you will get. Without a connection to the
+  hub, the task waits in a local queue and is never lost.
+- **Contexts and projects:** two levels. Tasks without a context go to
+  the Inbox.
+- **Today and Week:** overdue, reminders, stale tasks, your own work and
+  what you wait for; Week is today and the next six days.
+- **Waiting on people:** a task you wait for from someone can have a
+  reminder (you can snooze it) and an "asked" mark. Separately, you can
+  note who waits for a task from you.
+- **Recurring tasks:** when a task is done, the next one appears with the
+  date from its rule. Missed dates do not pile up.
+- **Also:** task notes, search by words in any of their forms, archive,
+  closed tasks, light and dark themes, Russian and English.
+
+### Calls
+
+- **Recording** on Mac and Windows: your microphone and the other side,
+  separately.
+  - Hush offers to record when a call app takes the microphone.
+  - It can record calendar meetings by itself and stop when the call ends.
+  - A "Mark moment" hotkey puts a mark in the recording.
+  - You can upload an existing recording or a video: Hush extracts the
+    sound itself.
+- **Transcription on your own computer:** a Mac with Apple Silicon or a PC
+  with NVIDIA, never on the hub.
+  - Hush splits speech by speaker and fills in participant names (Teams)
+    and voices it knows.
+  - You can choose which computer transcribes first. While the PC is
+    online, the call waits for it.
+  - Game mode: while the graphics card is busy with a game, the PC does
+    not start transcribing.
+- **Call digest** (Claude Code, Codex or an API, your choice):
+  - a detailed summary by section, each point with its time; a click jumps
+    to that place in the transcript;
+  - proposed tasks, which become tasks only after "Confirm";
+  - a proposed title and project for the call;
+  - people's promises and requests;
+  - "Since last time": what changed compared with the earlier calls of the
+    series or project;
+  - "Seems done": open tasks the call says are done, closed with one press;
+  - new terms for the dictionary;
+  - your own instructions for the digest.
+- **Chats and emails:** pasted text gets the same digest as a call.
+- **What you can do with a digest:** copy it, copy a follow-up (decisions,
+  actions and questions as a message), save it as `.md` or write it as a
+  note into an Obsidian folder. In Obsidian a confirmed digest can be
+  written by itself.
+- **Calendar:** the week with its meetings and recordings. On a Mac it
+  reads macOS Calendar, on Windows secret iCal links.
+
+### People
+
+- **A page for each person:** aliases and merging, your note, projects.
+- **On that page:**
+  - tasks you wait for from them;
+  - tasks they wait for from you;
+  - their promises and requests from calls in the last two weeks (you can
+    turn one into a task or mark it "not needed");
+  - calls with them.
+- **"To discuss":** points to bring up when you meet. They show in meeting
+  prep, and a call digest marks the discussed ones by itself.
+
+### Dictionary
+
+Your terms, system names and names, spelled right, with what they mean.
+The dictionary tells transcription how words are spelled and tells the
+digest what they mean.
+
+### Insights
+
+- **Meeting prep:** before a calendar meeting, its people, the open tasks
+  with them, their promises and what you wanted to discuss.
+- **Week review:** what was closed, overdue, waited for, promises without
+  a task, unconfirmed digests and next week's due dates. "How it went"
+  shows:
+  - how many digest items you accepted, edited and rejected;
+  - how many deadlines held.
+- **Questions about calls:** a question in plain words; the answer links
+  to places in the calls.
+- **Readiness:** who transcribes and digests calls, and what is in the
+  way.
+
+### Claude Code and other MCP clients
+
+The hub has MCP tools:
+- tasks: read, search, create, change;
+- calls: list, transcript with digest, search by words and by meaning;
+- people, projects and the dictionary: read only.
+
+A digest cannot be confirmed through MCP, only in the app.
+
+### Search by meaning
+
+A small model on your Mac's or PC's processor finds what was said in other
+words in calls. For example, a search for "deadlines" finds "we push the
+due date to March". You can turn it off: Settings → "Worker" → "Search by
+meaning".
+
+### Updates
+
+The app updates itself. The hub takes new versions from this repository.
+
 ## 1. Start the hub
 
 Copy `docker-compose.yml`, `.env.example` and `setup.sh` into a folder on
