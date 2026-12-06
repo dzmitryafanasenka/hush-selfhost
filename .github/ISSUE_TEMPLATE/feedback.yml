@@ -1,0 +1,49 @@
+name: Idea or feedback / Идея или отзыв
+description: Something to add or change, or how Hush works for you. / Что добавить или поменять, или как вам Hush в работе.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Any size is welcome: one sentence is enough. You can write in English or Russian. / Подойдёт и одно предложение. Можно писать по-русски или по-английски.
+
+        This repository is public: describe your situation without call text, client names or other private details. / Репозиторий публичный: опишите ситуацию без текстов звонков, имён клиентов и других личных данных.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it / Что это
+      options:
+        - A new feature / Новая возможность
+        - Change how something works / Поменять, как что-то работает
+        - Something is hard to find or understand / Что-то трудно найти или понять
+        - Feedback on how Hush works for me / Отзыв о работе с Hush
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: Your situation / Ваша ситуация
+      description: What you were doing and what got in the way or was missing. / Что вы делали и что мешало или чего не хватило.
+      placeholder: "After a call with a client I want to… / После звонка с клиентом я хочу…"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help / Что помогло бы
+      description: How you see it working, if you have an idea. / Как это могло бы работать, если есть идея.
+  - type: textarea
+    id: now
+    attributes:
+      label: How you do it now / Как делаете сейчас
+      description: A workaround, another tool, or nothing. / Обходной путь, другой инструмент или никак.
+  - type: dropdown
+    id: weight
+    attributes:
+      label: How much it matters / Насколько важно
+      options:
+        - Nice to have / Было бы приятно
+        - I would use it every week / Пользовался бы каждую неделю
+        - I need it every day / Нужно каждый день
+        - Without it Hush does not work for me / Без этого Hush мне не подходит
