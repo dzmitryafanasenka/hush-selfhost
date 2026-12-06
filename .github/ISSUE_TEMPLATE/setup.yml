@@ -1,0 +1,51 @@
+name: Setup problem / Проблема с установкой
+description: The hub does not start, the app does not connect, transcription or digests do not set up. / Хаб не запускается, приложение не подключается, не настраивается распознавание или разбор.
+title: "[Setup] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First check "If something is wrong" in the README ([EN](https://github.com/dzmitryafanasenka/hush-selfhost/blob/main/README.md#if-something-is-wrong) / [RU](https://github.com/dzmitryafanasenka/hush-selfhost/blob/main/README.ru.md#если-что-то-не-так)) and Settings → "Readiness" in the app: it says what to do for each part.
+        Сначала загляните в раздел README «Если что-то не так» и в Настройки → «Готовность» в приложении: там для каждой части написано, что делать.
+
+        **Never paste tokens, keys or the content of `.env`.** / **Не вставляйте токены, ключи и содержимое `.env`.**
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step / Какой шаг
+      options:
+        - 1. Start the hub / Запуск хаба
+        - 2. Install the app / Установка приложения
+        - 3. Call transcription / Распознавание звонков
+        - 4. Call digests / Разбор звонков
+        - 5. Update the hub / Обновление хаба
+        - 6. Claude Code, MCP
+        - 7. Backups / Бэкапы
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens / Что происходит
+      description: The command you ran or the button you pressed, and what you saw. / Какую команду запустили или что нажали, и что увидели.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where the hub runs / Где работает хаб
+      placeholder: "Synology NAS, Ubuntu 24.04, Docker Desktop on Mac… / Synology, Ubuntu 24.04, Docker Desktop на Mac…"
+  - type: input
+    id: app
+    attributes:
+      label: Computer and app version / Компьютер и версия приложения
+      placeholder: "Mac M2, 0.9.17 / Windows 11 + RTX 4070, 0.9.17"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Логи
+      description: |
+        The end of `docker compose logs hub`, or the "Support report" zip from Settings → "Readiness". Check that no token or key is left in it.
+        Конец `docker compose logs hub` или zip «Отчёт для поддержки» из Настройки → «Готовность». Проверьте, что в нём не осталось токенов и ключей.
+      render: text
