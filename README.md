@@ -1,21 +1,30 @@
-# Hush: your own server
+# Hush: setup
 
 [Русская версия](README.ru.md)
 
 Hush keeps your tasks, call recordings with transcripts and digests, people
-and a dictionary. The data lives on your own server (the "hub"). The Mac or
-Windows app connects to it. The hub is one Docker container with SQLite
-inside.
+and a dictionary.
+
+There are two ways to run it:
+
+- **This computer only**, the simplest. Install the app, choose "This
+  computer only" at the first start, and that's it. The data stays on this
+  Mac or PC, no server or Docker needed. Hush works while the app is open (a
+  closed window is fine). See [One computer](#one-computer).
+- **Own hub on a server**, if you need Hush on several devices (say, record
+  on a Mac and transcribe on a PC). The data lives on your own server (the
+  "hub") and the apps connect to it. The hub is one Docker container with
+  SQLite inside. Start at [step 1](#1-start-the-hub).
 
 You will need:
 
-- a machine with Docker (a NAS, a mini PC or a VPS; amd64 or arm64). 1 GB of
-  memory is enough;
 - to transcribe calls: a Mac with Apple Silicon or a PC with an NVIDIA GPU.
-  Transcription runs there, not on the hub;
+  Transcription runs there;
 - to digest calls, one of: Claude Code (a Claude subscription), Codex CLI (a
   ChatGPT subscription) or an API key (OpenAI, Gemini, OpenRouter,
-  Perplexity, or your own model in Ollama).
+  Perplexity, or your own model in Ollama);
+- for your own hub only: a machine with Docker (a NAS, a mini PC or a VPS;
+  amd64 or arm64). 1 GB of memory is enough.
 
 The app's interface is in Russian or English (Settings). Below, settings
 are named as in the English interface.
@@ -134,6 +143,33 @@ meaning".
 
 The app updates itself. The hub takes new versions from this repository.
 
+## One computer
+
+1. Install the app as in [step 2](#2-install-the-app).
+2. At the first start choose "This computer only" → "Start". Then a short
+   setup: your contexts, your time zone and how you are called on calls.
+3. Turn on call transcription and digests as in steps
+   [3](#3-call-transcription) and [4](#4-call-digests). No `worker` token to
+   enter: the app makes it.
+
+Everything else is in Settings → "Connection":
+
+- **Backups:** daily at 03:00, the last 14 are kept. Pick a folder in iCloud
+  Drive or Dropbox so the data survives a broken computer. There is "Back up
+  now".
+- **Claude Code:** "Show the connect command" gives a ready `claude mcp add …`
+  command for the terminal.
+- **Updates** come by themselves, as with a server.
+- **Move to a server:** if you need several devices later, the app saves a
+  copy of the database and instructions: start a hub as in step 1, put the
+  copy in place of its database as in [Backups](#7-backups), and switch the
+  app to "Own hub on a server".
+
+While the app is quit ("Quit"), neither transcription nor Claude Code can
+reach the data.
+
+Steps 1, 5 and 7 below are for your own hub on a server only.
+
 ## 1. Start the hub
 
 Copy `docker-compose.yml`, `.env.example` and `setup.sh` into a folder on
@@ -189,7 +225,8 @@ The builds are on this repository's Releases page:
 - **Windows:** `Hush_<version>_x64-setup.exe`. If SmartScreen warns you,
   click "More info" → "Run anyway".
 
-On the first start Hush asks for the hub address (`http://…:8080` or your
+On the first start Hush asks where it runs. For your own hub choose "Own hub
+on a server" and enter the hub address (`http://…:8080` or your
 `https://…`) and the `HUB_TOKEN_DESKTOP` token. A short setup follows: your
 contexts (for example "Work" and "Personal"), your time zone and what people
 call you in calls. You can change all of this later in Settings.
