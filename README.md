@@ -354,6 +354,16 @@ after that. It is not in the backups.
   set up is online, or the digest is not ready there. Check the digest
   setup and the status under it.
 
+## Feedback
+
+Found a bug, have an idea or a setup question? Open an issue:
+[new issue](https://github.com/dzmitryafanasenka/hush-selfhost/issues/new/choose).
+There are three forms — "Bug", "Idea or feedback" and "Setup problem" — in
+English and Russian; write in either. For a bug, attach the "Support report"
+(see above). This repository is public: no call text, client names, tokens
+or keys in an issue. Even a one-line "this helped" or "this got in the way"
+is welcome.
+
 ## Terms
 
 Hush is free for personal use. It is shared with a few people as a favour,
